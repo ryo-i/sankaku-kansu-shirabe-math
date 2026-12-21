@@ -14,3 +14,8 @@
 ## 詳細（ブログ）
 
 ※参考：[ 【React & p5.js】「三角関数しらべMath」を作った（三角関数の理解を深めるアプリ）](https://www.i-ryo.com/entry/2021/12/31/160217)
+
+## ドキュメント
+
+- 進め方とチェックリスト: [docs/plan.md](docs/plan.md)
+- 目次: [docs/index.md](docs/index.md)
