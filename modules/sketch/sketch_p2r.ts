@@ -1,11 +1,11 @@
-import { P5Instance } from 'react-p5-wrapper'
+import { P5CanvasInstance } from '@p5-wrapper/react'
 
 
 export let p2rText: string = 'p5.jsからReactへ';
 export let countClicks: number = 0;
 
 
-const unitCircle = (p5: P5Instance): void => {
+const unitCircle = (p5: P5CanvasInstance): void => {
     let countTimes: number = 0;
     let r2pText: string = '';
 
@@ -21,11 +21,11 @@ const unitCircle = (p5: P5Instance): void => {
     };
 
     p5.updateWithProps = (props): void => {
-        if (props.r2pText) {
+        if (typeof props.r2pText === 'string') {
             r2pText = props.r2pText;
         }
 
-        if (props.countTimes) {
+        if (typeof props.countTimes === 'number') {
             countTimes = props.countTimes;
         }
     };

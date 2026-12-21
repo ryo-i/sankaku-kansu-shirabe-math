@@ -1,7 +1,7 @@
-import { P5Instance } from 'react-p5-wrapper'
+import { P5CanvasInstance } from '@p5-wrapper/react'
 
 
-const unitCircle = (p5: P5Instance) => {
+const unitCircle = (p5: P5CanvasInstance) => {
     let angle: number = 0;
 
     p5.setup = (): void => {
@@ -16,7 +16,7 @@ const unitCircle = (p5: P5Instance) => {
     };
 
     p5.updateWithProps = (props): void => {
-        if (props.angle || props.angle === 0) {
+        if (typeof props.angle === 'number') {
             angle = props.angle;
             // console.log('angle', angle);
         }

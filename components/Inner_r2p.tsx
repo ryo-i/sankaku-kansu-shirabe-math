@@ -1,13 +1,13 @@
 import React, { useState, useEffect }  from 'react';
 import styled from 'styled-components';
-import { P5WrapperProps } from 'react-p5-wrapper';
+import { P5WrapperProps } from '@p5-wrapper/react';
 import sketch from '../modules/sketch/unitCircle';
 import { p2rText, countClicks } from '../modules/sketch/sketch_p2r';
 import dynamic from "next/dynamic";
 import { inner } from '../data/data.json';
 
 
-const ReactP5Wrapper = dynamic(() => import('react-p5-wrapper')
+const ReactP5Wrapper = dynamic(() => import('@p5-wrapper/react')
     .then(mod => mod.ReactP5Wrapper as any), {
     ssr: false
 }) as unknown as React.NamedExoticComponent<P5WrapperProps>

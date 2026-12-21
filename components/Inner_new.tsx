@@ -1,13 +1,13 @@
 import React, { useState, useEffect }  from 'react';
 import styled from 'styled-components';
-import { P5WrapperProps } from 'react-p5-wrapper';
+import { P5WrapperProps } from '@p5-wrapper/react';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import sketch from '../modules/sketch/unitCircle';
 import dynamic from "next/dynamic";
 
 
-const ReactP5Wrapper = dynamic(() => import('react-p5-wrapper')
+const ReactP5Wrapper = dynamic(() => import('@p5-wrapper/react')
     .then(mod => mod.ReactP5Wrapper as any), {
     ssr: false
 }) as unknown as React.NamedExoticComponent<P5WrapperProps>

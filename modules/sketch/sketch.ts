@@ -1,12 +1,12 @@
-import { P5Instance } from 'react-p5-wrapper'
+import { P5CanvasInstance } from '@p5-wrapper/react'
 
-const sketch = (p5: P5Instance) => {
+const sketch = (p5: P5CanvasInstance) => {
     let rotation = 0;
 
     p5.setup = () => p5.createCanvas(600, 400, p5.WEBGL);
 
     p5.updateWithProps = props => {
-        if (props.rotation) {
+        if (typeof props.rotation === 'number') {
         rotation = (props.rotation * Math.PI) / 180;
         }
     };
