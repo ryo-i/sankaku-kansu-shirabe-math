@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Link from 'next/link';
 import Header from '../../components/Header';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
@@ -14,6 +15,7 @@ const examples = [
     {
         title: '時間で回す単位円',
         text: '止まった角度を、時間で進む回転にします。',
+        href: '/examples/orbit',
     },
     {
         title: '半径と円周上の配置',
@@ -59,7 +61,11 @@ function Examples() {
             <ol>
                 {examples.map((example) => (
                     <li key={ example.title }>
-                        <strong>{ example.title }</strong>
+                        { example.href ? (
+                            <Link href={ example.href }>{ example.title }</Link>
+                        ) : (
+                            <strong>{ example.title }</strong>
+                        ) }
                         {' '}
                         { example.text }
                     </li>
