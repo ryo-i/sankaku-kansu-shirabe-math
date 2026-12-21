@@ -37,6 +37,7 @@ function Header() {
         <nav>
           <span>MENU:</span>
           <Link href="/">Home</Link>
+          <Link href="/examples">Examples</Link>
           <Link href="/about">About</Link>
         </nav>
       </div>
