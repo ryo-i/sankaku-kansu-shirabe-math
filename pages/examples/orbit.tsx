@@ -7,6 +7,7 @@ import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
 import LibraryNotes from '../../components/LibraryNotes';
+import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
@@ -170,6 +171,11 @@ function Orbit() {
                     code: pixiCode,
                     target: 'sprite の x / y',
                 }}
+            />
+            <WorkExamples
+                game="回る障害物、周期で動く床"
+                animation="ループする回転、円軌道"
+                generativeArt="点が円周を回り、軌跡が残る"
             />
             <ConceptRefs examplePath="/examples/orbit" />
             <Profile />
