@@ -8,7 +8,7 @@ import Data from '../../data/data.json';
 
 const headerTitle = Data.header.title;
 const pageTitle = 'Examples';
-const pageText = '三角比の使い道を、単純な動きから順に並べます。';
+const pageText = '三角比をゲーム、アニメーション、ジェネラティブアートに活用する実例です。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
 const examples = [
@@ -20,6 +20,7 @@ const examples = [
     {
         title: '半径と円周上の配置',
         text: '半径を変え、円周上に点を等間隔で置きます。',
+        href: '/examples/circle',
     },
     {
         title: '斜めに進む',
