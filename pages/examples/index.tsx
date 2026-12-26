@@ -45,6 +45,7 @@ const examples = [
     {
         title: '球面の1点',
         text: '緯度と経度から、球面上の位置を決めます。',
+        href: '/examples/sphere',
     },
 ];
 

@@ -54,17 +54,30 @@ const Code = styled.pre`
 const p5Code = `const dx = bx - ax;
 const dy = ay - by;
 const dist = Math.sqrt(dx * dx + dy * dy);
-const hit = dist <= r;`;
+const hit = dist <= r;
+ellipse(ax, ay, r * 2, r * 2);
+ellipse(bx, by, size, size);`;
 
-const threeCode = `const dx = point.x - mesh.position.x;
-const dy = point.y - mesh.position.y;
+const threeCode = `const dx = bx - ax;
+const dy = by - ay;
 const dist = Math.sqrt(dx * dx + dy * dy);
-const hit = dist <= r;`;
+const hit = dist <= r;
+mesh.position.x = ax;
+mesh.position.y = ay;
+mesh.scale.set(r, r, 1);
+pointMesh.position.x = bx;
+pointMesh.position.y = by;`;
 
-const pixiCode = `const dx = point.x - sprite.x;
-const dy = sprite.y - point.y;
+const pixiCode = `const dx = bx - ax;
+const dy = ay - by;
 const dist = Math.sqrt(dx * dx + dy * dy);
-const hit = dist <= r;`;
+const hit = dist <= r;
+sprite.x = ax;
+sprite.y = ay;
+sprite.width = r * 2;
+sprite.height = r * 2;
+pointSprite.x = bx;
+pointSprite.y = by;`;
 
 
 function Distance() {
@@ -103,7 +116,7 @@ function Distance() {
             <p>向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Sample>
                 <h2>p5.js では</h2>
-                <p>dx と dy から距離を出し、半径と比べて当たりを判定します。描くときの Y の向きが違っても、距離は二乗するので判定の式は同じです。</p>
+                <p>dx と dy から距離を出し、半径と比べて当たりを判定します。円と点は ellipse で描きます。描くときの Y の向きが違っても、距離は二乗するので判定の式は同じです。</p>
                 <Code>
                     <code>{ p5Code }</code>
                 </Code>
@@ -117,14 +130,14 @@ function Distance() {
             </Sample>
             <LibraryNotes
                 three={{
-                    text: '同じ距離計算で当たりを判定します。Three.js は上が +Y ですが、距離は二乗するので判定の式は同じです。',
+                    text: '同じ距離計算で当たりを判定します。円と点の位置は Mesh の position に渡します。半径 r は Mesh の scale に渡します。Three.js は上が +Y ですが、距離は二乗するので判定の式は同じです。',
                     code: threeCode,
-                    target: '当たり判定',
+                    target: 'Mesh の position',
                 }}
                 pixi={{
-                    text: '同じ距離計算で当たりを判定します。PixiJS は下が +Y ですが、距離は二乗するので判定の式は同じです。',
+                    text: '同じ距離計算で当たりを判定します。円と点の位置は sprite の x / y に渡します。半径 r は sprite の幅と高さに渡します。PixiJS は下が +Y なので、dy の符号は p5.js と同じです。',
                     code: pixiCode,
-                    target: '当たり判定',
+                    target: 'sprite の x / y',
                 }}
             />
             <WorkExamples
