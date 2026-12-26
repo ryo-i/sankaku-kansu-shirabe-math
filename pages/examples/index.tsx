@@ -35,6 +35,7 @@ const examples = [
     {
         title: '波',
         text: 'sin を高さにして、繰り返しの上下動を作ります。',
+        href: '/examples/wave',
     },
     {
         title: '距離と当たり判定',
