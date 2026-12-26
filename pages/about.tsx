@@ -1,6 +1,8 @@
 import styled from 'styled-components';
 import Head from 'next/head';
+import Link from 'next/link';
 import Header from '../components/Header';
+import ConceptExamples from '../components/ConceptExamples';
 import Profile from '../components/Profile';
 import Footer from '../components/Footer';
 import Data from '../data/data.json';
@@ -76,6 +78,10 @@ function About() {
                         <li>単位円グラフに用いるp5.jsの関数とJS組み込み関数の計算結果を比較できる</li>
                         <li>三角関数の主要な公式とJS組み込み関数の計算結果を比較できる</li>
                         <li>三角関数の公式の根拠となる主要な証明式を参照できる</li>
+                        <li>三角比を、ゲーム、アニメーション、ジェネラティブアートの動きに使える</li>
+                        <li><Link href="/examples">応用ページ</Link>で、進む、向く、当たる、回るなどの使い道を確認できる</li>
+                        <li>応用ページから、元の三角比の節や Home のタブへ戻れる</li>
+                        <li>応用ページの開閉欄で、同じ式を Three.js と PixiJS のどこへ渡すかを見られる</li>
                     </ul>
                 </section>
                 <section>
@@ -91,6 +97,7 @@ function About() {
                         <li>cosはコサインで、X座標（直角三角形の底辺）です</li>
                         <li>tanはタンジェントで、Y座標とX座標の傾きです</li>
                     </ul>
+                    <ConceptExamples aboutId="tanien" />
                 </section>
                 <section>
                     <h3 id="kakudo">角度(θ)の変更</h3>
@@ -100,6 +107,7 @@ function About() {
                     <figure><img src="img/sankaku_03.jpg" alt="角度をプラス側に移動" /></figure>
                     <p>角度スライダーはマイナス側にも動かせます。角度の範囲は-360度〜360度です。</p>
                     <figure><img src="img/sankaku_04.jpg" alt="角度をマイナス側に移動" /></figure>
+                    <ConceptExamples aboutId="kakudo" />
                 </section>
                 <section>
                     <h3 id="radian">ラジアン</h3>
@@ -109,6 +117,7 @@ function About() {
                     <figure><img src="img/sankaku_06.jpg" alt="ラジアン(角度の変更)" /></figure>
                     <p>「▶︎証明」を開くとラジアンと円周率(π)の関係がわかります</p>
                     <figure><img src="img/sankaku_07.jpg" alt="ラジアン(証明)" /></figure>
+                    <ConceptExamples aboutId="radian" />
                 </section>
                 <section>
                     <h3 id="sankaku-js">三角比のJS関数</h3>
@@ -119,6 +128,7 @@ function About() {
                         <li>コサイン(Math.cos())：X座標（直角三角形の底辺）</li>
                         <li>タンジェント(Math.tan())：X座標とY座標の傾き</li>
                     </ul>
+                    <ConceptExamples aboutId="sankaku-js" />
                 </section>
                 <section>
                     <h3 id="sankaku-keisan">三角比の算出</h3>
@@ -129,6 +139,7 @@ function About() {
                         <li>底辺(cos) / 斜辺(1) = コサイン</li>
                         <li>高さ(sin) / 底辺(cos) = タンジェント</li>
                     </ul>
+                    <ConceptExamples aboutId="sankaku-keisan" />
                 </section>
                 <section>
                     <h3 id="sanheiho">三平方の定理</h3>
@@ -136,6 +147,7 @@ function About() {
                     <figure><img src="img/sankaku_10.jpg" alt="三平方の定理" /></figure>
                     <p>「▶︎証明」を開くと三平方の定理がなぜ成立するのかわかります。</p>
                     <figure><img src="img/sankaku_11.jpg" alt="三角比の算出(証明)" /></figure>
+                    <ConceptExamples aboutId="sanheiho" />
                 </section>
                 <section>
                     <h3 id="sogokankei">三角比の相互関係</h3>
@@ -181,6 +193,7 @@ function About() {
                         <li>アークタンジェント(Math.atan())：タンジェントからラジアンを算出</li>
                     </ul>
                     <p>※逆三角関数の手計算は微分を用いた計算量が多い証明式のため、このJS関数を使うのが便利と思います。</p>
+                    <ConceptExamples aboutId="gyakusankaku" />
                 </section>
                 <section>
                     <h3 id="sokyokusen">双曲線関数のJS関数</h3>

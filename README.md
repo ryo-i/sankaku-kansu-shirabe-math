@@ -1,10 +1,33 @@
 # 三角関数しらべMath
 
-三角関数しらべMath
+JS の Math オブジェクトを用いて、三角関数の値や単位円の動きを調べられます。応用ページでは、同じ三角比をゲーム、アニメーション、ジェネラティブアートの動きに使います。
 
 ## 作ったもの
 
 ※参考：[プレビュー](https://sankaku-kansu-shirabe-math.vercel.app/)
+
+## ページ
+
+- Home `/` : 単位円と角度スライダー、ラジアンから双曲線関数までの計算タブ。`/?tab=radian` のように開くと、対応するタブが選ばれます。
+- Examples `/examples` : 応用ページの一覧と、座標の向き。
+- 応用ページ:
+  - `/examples/orbit` 時間で回す単位円
+  - `/examples/circle` 半径と円周上の配置
+  - `/examples/move` 斜めに進む
+  - `/examples/look` マウスの方を向く
+  - `/examples/wave` 波
+  - `/examples/distance` 距離と当たり判定
+  - `/examples/sphere` 球面の1点
+- About `/about` : 使い方と、各知識を使う応用ページへのリンク。
+
+各応用ページには、p5.js の短いコード、作品での使用例、Three.js と PixiJS の開閉欄、元の三角比への参照があります。参照からは About の節と Home へ戻れます。
+
+## 動かし方
+
+```
+npm install
+npm run dev
+```
 
 ## 進捗（コミット）
 

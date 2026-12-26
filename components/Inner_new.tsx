@@ -1,10 +1,35 @@
 import React, { useState, useEffect }  from 'react';
+import { useRouter } from 'next/router';
 import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import sketch from '../modules/sketch/unitCircle';
 import dynamic from "next/dynamic";
+
+
+const tabIds = [
+  'radian',
+  'sankaku-js',
+  'sankaku-keisan',
+  'sanheiho',
+  'sogokankei',
+  'sogo-sin',
+  'sogo-cos',
+  'sogo-tan',
+  'gyakusankaku',
+  'sokyokusen',
+];
+
+const getTabIndex = (tab: string | string[] | undefined): number => {
+  if (typeof tab !== 'string') {
+    return 0;
+  }
+
+  const index = tabIds.indexOf(tab);
+
+  return index >= 0 ? index : 0;
+};
 
 
 const ReactP5Wrapper = dynamic(() => import('@p5-wrapper/react')
@@ -76,11 +101,13 @@ const Result = styled.div`
 // Component
 function Inner() {
   // Hooks
+  const router = useRouter();
   const [angle, setAngle] = useState(30);
   const [rad, setRad] = useState(0);
   const [sin, setSin] = useState(0);
   const [cos, setCos] = useState(0);
   const [tan, setTan] = useState(0);
+  const [tabIndex, setTabIndex] = useState(0);
 
 
   // 円周率
@@ -145,11 +172,19 @@ function Inner() {
     trigonometricRatio(rad);
   });
 
+  useEffect(() => {
+    if (!router.isReady) {
+      return;
+    }
+
+    setTabIndex(getTabIndex(router.query.tab));
+  }, [router.isReady, router.query.tab]);
+
 
   // JSX
   return (
     <>
-        <UnitCircle>
+        <UnitCircle id="tanien">
           <dl>
             <dt>単位円(半径r = 1)</dt>
           </dl>
@@ -161,25 +196,28 @@ function Inner() {
           </dd>
         </UnitCircle>
         <Result>
-          <Tabs>
+          <Tabs
+            selectedIndex={ tabIndex }
+            onSelect={ (index) => setTabIndex(index) }
+          >
           <dl>
-            <dt>角度(θ)</dt>
+            <dt id="kakudo">角度(θ)</dt>
             <dd>
               <input type="number" value={angle} min="-360" max="360" onChange={changeAngle} />度（-360度〜360度）
               <input type="range" name="hue" value={angle} min="-360" max="360" onChange={changeAngle} />
             </dd>
             <menu>
               <TabList>
-                <Tab>ラジアン</Tab>
-                <Tab>三角比の関数</Tab>
-                <Tab>三角比の算出</Tab>
-                <Tab>三平方の定理</Tab>
-                <Tab>三角比の相互関係</Tab>
-                <Tab>sin → cos, tan</Tab>
-                <Tab>cos → sin, tan</Tab>
-                <Tab>tan → sin, cos</Tab>
-                <Tab>逆三角関数</Tab>
-                <Tab>双曲線関数</Tab>
+                <Tab><span id="radian">ラジアン</span></Tab>
+                <Tab><span id="sankaku-js">三角比の関数</span></Tab>
+                <Tab><span id="sankaku-keisan">三角比の算出</span></Tab>
+                <Tab><span id="sanheiho">三平方の定理</span></Tab>
+                <Tab><span id="sogokankei">三角比の相互関係</span></Tab>
+                <Tab><span id="sogo-sin">sin → cos, tan</span></Tab>
+                <Tab><span id="sogo-cos">cos → sin, tan</span></Tab>
+                <Tab><span id="sogo-tan">tan → sin, cos</span></Tab>
+                <Tab><span id="gyakusankaku">逆三角関数</span></Tab>
+                <Tab><span id="sokyokusen">双曲線関数</span></Tab>
               </TabList>
             </menu>
             <TabPanel>

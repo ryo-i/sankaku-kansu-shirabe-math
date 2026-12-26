@@ -18,11 +18,19 @@ function ConceptRefs({ examplePath }: ConceptRefsProps) {
         <section>
             <h2>参照</h2>
             <ul>
-                {concepts.map((concept) => (
+                {concepts.map((concept) => {
+                    const homeHref = concept.tab
+                        ? '/?tab=' + concept.tab
+                        : '/#' + concept.aboutId;
+
+                    return (
                     <li key={ concept.aboutId }>
                         <Link href={ '/about#' + concept.aboutId }>{ concept.name }</Link>
+                        {' | '}
+                        <Link href={ homeHref }>Home</Link>
                     </li>
-                ))}
+                    );
+                })}
             </ul>
         </section>
     );
