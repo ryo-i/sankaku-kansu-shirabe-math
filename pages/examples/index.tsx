@@ -40,6 +40,7 @@ const examples = [
     {
         title: '距離と当たり判定',
         text: '2点の距離で、接触や近さを判定します。',
+        href: '/examples/distance',
     },
     {
         title: '球面の1点',
