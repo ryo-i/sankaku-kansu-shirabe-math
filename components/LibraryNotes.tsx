@@ -11,6 +11,7 @@ export type LibraryLink = {
 export type LibraryNote = {
     text?: ReactNode;
     code?: string;
+    afterCode?: ReactNode;
     target?: string;
     links?: LibraryLink[];
 };
@@ -44,6 +45,7 @@ function LibraryNoteBody({ note }: { note: LibraryNote }) {
                     <code>{ note.code }</code>
                 </pre>
             ) : null }
+            { note.afterCode ? <p>{ note.afterCode }</p> : null }
             { note.target ? <p>読み先: { note.target }</p> : null }
             <p>【参考リンク】</p>
             <ul>

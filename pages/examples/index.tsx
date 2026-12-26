@@ -28,8 +28,9 @@ const examples = [
         href: '/examples/move',
     },
     {
-        title: 'マウスを向く',
+        title: 'マウスの方を向く',
         text: '座標から角度を求め、対象の方を向きます。',
+        href: '/examples/look',
     },
     {
         title: '波',
