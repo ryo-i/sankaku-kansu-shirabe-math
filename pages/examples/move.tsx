@@ -109,7 +109,6 @@ function Move() {
             </Breadcrumb>
             <h1>{ pageTitle }</h1>
             <p>{ pageText }</p>
-            <p>速さの横成分が vx = 速さ × cos θ、縦成分が vy = 速さ × sin θ です。再生で動き、停止で止まります。画面の端に着いても止まります。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Controls>
                 <p>
                     <button type="button" onClick={ () => setPlaying(true) } disabled={ playing }>再生</button>
@@ -153,6 +152,7 @@ function Move() {
                     onEdgeStop={ () => setPlaying(false) }
                 />
             </MoveCanvas>
+            <p>速さの横成分が vx = 速さ × cos θ、縦成分が vy = 速さ × sin θ です。再生で動き、停止で止まります。画面の端に着いても止まります。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Sample>
                 <h2>p5.js では</h2>
                 <p>毎フレーム、vx と vy を位置へ足します。p5.js は下が +Y なので、描くときだけ Y を反転します。</p>

@@ -104,7 +104,6 @@ function Circle() {
             </Breadcrumb>
             <h1>{ pageTitle }</h1>
             <p>{ pageText }</p>
-            <p>位置は x = r cos θ、y = r sin θ です。点を n 個置くときは、θ を 360 / n ずつ進めます。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Controls>
                 <p>
                     <label htmlFor="radius">半径: { radius.toFixed(2) }</label>
@@ -138,6 +137,7 @@ function Circle() {
                     count={ count }
                 />
             </CircleCanvas>
+            <p>位置は x = r cos θ、y = r sin θ です。点を n 個置くときは、θ を 360 / n ずつ進めます。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Sample>
                 <h2>p5.js では</h2>
                 <p>点ごとに角度を進め、同じ式で位置を出して ellipse に渡します。p5.js は下が +Y なので、描くときだけ Y を反転します。</p>

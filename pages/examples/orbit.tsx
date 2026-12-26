@@ -121,7 +121,6 @@ function Orbit() {
             </Breadcrumb>
             <h1>{ pageTitle }</h1>
             <p>{ pageText }</p>
-            <p>点の横位置が cos、縦位置が sin です。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Controls>
                 <p>
                     <button type="button" onClick={ () => setPlaying(true) } disabled={ playing }>再生</button>
@@ -147,6 +146,7 @@ function Orbit() {
                     angle={ angle }
                 />
             </UnitCircle>
+            <p>点の横位置が cos、縦位置が sin です。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Sample>
                 <h2>p5.js では</h2>
                 <p>同じ式で位置を出し、ellipse に渡します。p5.js は下が +Y なので、描くときだけ Y を反転します。</p>

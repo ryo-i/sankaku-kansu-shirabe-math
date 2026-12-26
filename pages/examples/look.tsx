@@ -86,6 +86,9 @@ function Look() {
             </Breadcrumb>
             <h1>{ pageTitle }</h1>
             <p>{ pageText }</p>
+            <LookCanvas>
+                <ReactP5Wrapper sketch={ sketch } />
+            </LookCanvas>
             <ul>
                 <li>dx と dy は、点からマウスまたはタッチ位置までの差です。</li>
                 <li>dx は、右ならプラス、左ならマイナスです。</li>
@@ -95,9 +98,6 @@ function Look() {
                 <li>画面では、単位円と同じく上が正になるよう dy の符号を合わせます。</li>
             </ul>
             <p>向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
-            <LookCanvas>
-                <ReactP5Wrapper sketch={ sketch } />
-            </LookCanvas>
             <Sample>
                 <h2>p5.js では</h2>
                 <p>dx と dy から atan2 でラジアンを求め、cos と sin で向きの線を描きます。p5.js は下が +Y なので、描くときだけ Y を反転します。</p>
