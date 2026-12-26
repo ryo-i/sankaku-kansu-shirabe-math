@@ -25,6 +25,7 @@ const examples = [
     {
         title: '斜めに進む',
         text: '角度と速さから、斜めの移動を作ります。',
+        href: '/examples/move',
     },
     {
         title: 'マウスを向く',
