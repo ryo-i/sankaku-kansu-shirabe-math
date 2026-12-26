@@ -20,21 +20,25 @@ const look = (p5: P5CanvasInstance) => {
     let radian: number = 0;
     let hasTarget: boolean = false;
 
+    const isInsideCanvas = (x: number, y: number): boolean => {
+        return x >= 0 && x <= p5.width && y >= 0 && y <= p5.height;
+    };
+
     const readPointer = (): TouchPoint | null => {
         if (p5.touches.length > 0) {
             const touch = p5.touches[0] as TouchPoint;
-            return {
-                x: touch.x,
-                y: touch.y,
-            };
+
+            if (isInsideCanvas(touch.x, touch.y)) {
+                return {
+                    x: touch.x,
+                    y: touch.y,
+                };
+            }
+
+            return null;
         }
 
-        if (
-            p5.mouseX >= 0 &&
-            p5.mouseX <= p5.width &&
-            p5.mouseY >= 0 &&
-            p5.mouseY <= p5.height
-        ) {
+        if (isInsideCanvas(p5.mouseX, p5.mouseY)) {
             return {
                 x: p5.mouseX,
                 y: p5.mouseY,
@@ -69,7 +73,12 @@ const look = (p5: P5CanvasInstance) => {
     };
 
     p5.touchMoved = (): boolean => {
-        return false;
+        if (p5.touches.length === 0) {
+            return true;
+        }
+
+        const touch = p5.touches[0] as TouchPoint;
+        return !isInsideCanvas(touch.x, touch.y);
     };
 
     p5.draw = (): void => {
