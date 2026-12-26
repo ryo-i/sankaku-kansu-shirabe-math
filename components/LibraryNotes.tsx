@@ -13,7 +13,6 @@ export type LibraryNote = {
     code?: string;
     target?: string;
     links?: LibraryLink[];
-    planned?: boolean;
 };
 
 
@@ -46,16 +45,18 @@ function LibraryNoteBody({ note }: { note: LibraryNote }) {
                 </pre>
             ) : null }
             { note.target ? <p>読み先: { note.target }</p> : null }
-            { note.links && note.links.length > 0 ? (
-                <ul>
-                    {note.links.map((link) => (
+            <p>【参考リンク】</p>
+            <ul>
+                { note.links && note.links.length > 0 ? (
+                    note.links.map((link) => (
                         <li key={ link.href }>
                             <a href={ link.href }>{ link.label }</a>
                         </li>
-                    ))}
-                </ul>
-            ) : null }
-            { note.planned ? <p>今後の予定</p> : null }
+                    ))
+                ) : (
+                    <li>-</li>
+                ) }
+            </ul>
         </Note>
     );
 }
