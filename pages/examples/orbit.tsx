@@ -124,9 +124,9 @@ function Orbit() {
             <p>点の横位置が cos、縦位置が sin です。画面では、単位円と同じく sin を上向きに描きます。向きの違いは <Link href="/examples#zahyo">座標の向き</Link> を見てください。</p>
             <Controls>
                 <p>
-                    <button type="button" onClick={ () => setPlaying(true) }>再生</button>
+                    <button type="button" onClick={ () => setPlaying(true) } disabled={ playing }>再生</button>
                     {' '}
-                    <button type="button" onClick={ () => setPlaying(false) }>停止</button>
+                    <button type="button" onClick={ () => setPlaying(false) } disabled={ !playing }>停止</button>
                 </p>
                 <p>
                     <label htmlFor="seconds-per-lap">1周にかかる時間: { secondsPerLap }秒</label>
