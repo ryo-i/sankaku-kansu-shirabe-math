@@ -6,16 +6,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/move';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = '斜めに進む';
+const example = getExample('/examples/move');
+const pageTitle = examplePageTitle(example);
 const pageText = '角度と速さから、斜めの移動を作ります。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -103,7 +106,7 @@ function Move() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -178,6 +181,7 @@ function Move() {
                 generativeArt="粒子が決まった向きへ流れる"
             />
             <ConceptRefs examplePath="/examples/move" />
+            <ExampleNav examplePath="/examples/move" />
             <Profile />
         </main>
         <Footer />

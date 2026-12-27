@@ -1,53 +1,23 @@
 import Head from 'next/head';
 import Link from 'next/link';
+import styled from 'styled-components';
 import Header from '../../components/Header';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examples, examplePageTitle } from '../../data/examples';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = 'Examples';
+const pageTitle = '応用事例';
 const pageText = '三角比をゲーム、アニメーション、ジェネラティブアートに活用する実例です。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
-const examples = [
-    {
-        title: '時間で回す単位円',
-        text: '止まった角度を、時間で進む回転にします。',
-        href: '/examples/orbit',
-    },
-    {
-        title: '半径と円周上の配置',
-        text: '半径を変え、円周上に点を等間隔で置きます。',
-        href: '/examples/circle',
-    },
-    {
-        title: '斜めに進む',
-        text: '角度と速さから、斜めの移動を作ります。',
-        href: '/examples/move',
-    },
-    {
-        title: 'マウスの方を向く',
-        text: '座標から角度を求め、対象の方を向きます。',
-        href: '/examples/look',
-    },
-    {
-        title: '波',
-        text: 'sin を高さにして、繰り返しの上下動を作ります。',
-        href: '/examples/wave',
-    },
-    {
-        title: '距離と当たり判定',
-        text: '2点の距離で、接触や近さを判定します。',
-        href: '/examples/distance',
-    },
-    {
-        title: '球面の1点',
-        text: '緯度と経度から、球面上の位置を決めます。',
-        href: '/examples/sphere',
-    },
-];
+const ExampleList = styled.dl`
+    dt a {
+        font-weight: bold;
+    }
+`;
 
 
 function Examples() {
@@ -64,19 +34,16 @@ function Examples() {
         <main>
             <h1>{ pageTitle }</h1>
             <p>{ pageText }</p>
-            <ol>
+            <ExampleList>
                 {examples.map((example) => (
-                    <li key={ example.title }>
-                        { example.href ? (
-                            <Link href={ example.href }>{ example.title }</Link>
-                        ) : (
-                            <strong>{ example.title }</strong>
-                        ) }
-                        {' '}
-                        { example.text }
-                    </li>
+                    <div key={ example.href }>
+                        <dt>
+                            <Link href={ example.href }>{ examplePageTitle(example) }</Link>
+                        </dt>
+                        <dd>{ example.text }</dd>
+                    </div>
                 ))}
-            </ol>
+            </ExampleList>
             <section>
                 <h2 id="zahyo">座標の向き</h2>
                 <p>数学の単位円では、sin が正のとき点は上へ動きます。画面の座標は、ライブラリによって上下が違います。</p>

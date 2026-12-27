@@ -6,16 +6,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/sphere';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = '球面の1点';
+const example = getExample('/examples/sphere');
+const pageTitle = examplePageTitle(example);
 const pageText = '緯度と経度から、球面上の位置を決めます。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -97,7 +100,7 @@ function Sphere() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -231,6 +234,7 @@ function Sphere() {
                 generativeArt="球面上の点、立体的な配置"
             />
             <ConceptRefs examplePath="/examples/sphere" />
+            <ExampleNav examplePath="/examples/sphere" />
             <Profile />
         </main>
         <Footer />

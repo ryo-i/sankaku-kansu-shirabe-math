@@ -6,16 +6,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/orbit';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = '時間で回す単位円';
+const example = getExample('/examples/orbit');
+const pageTitle = examplePageTitle(example);
 const pageText = '止まった角度を、時間で進む回転にします。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -115,7 +118,7 @@ function Orbit() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -178,6 +181,7 @@ function Orbit() {
                 generativeArt="点が円周を回り、軌跡が残る"
             />
             <ConceptRefs examplePath="/examples/orbit" />
+            <ExampleNav examplePath="/examples/orbit" />
             <Profile />
         </main>
         <Footer />

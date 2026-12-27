@@ -6,16 +6,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/wave';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = '波';
+const example = getExample('/examples/wave');
+const pageTitle = examplePageTitle(example);
 const pageText = 'sin を高さにして、繰り返しの上下動を作ります。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -112,7 +115,7 @@ function Wave() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -215,6 +218,7 @@ function Wave() {
                 generativeArt="波、揺れ、繰り返しの模様"
             />
             <ConceptRefs examplePath="/examples/wave" />
+            <ExampleNav examplePath="/examples/wave" />
             <Profile />
         </main>
         <Footer />

@@ -5,16 +5,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/distance';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = '距離と当たり判定';
+const example = getExample('/examples/distance');
+const pageTitle = examplePageTitle(example);
 const pageText = '2点の距離で、接触や近さを判定します。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -93,7 +96,7 @@ function Distance() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -146,6 +149,7 @@ function Distance() {
                 generativeArt="点同士の距離で線や大きさを変える"
             />
             <ConceptRefs examplePath="/examples/distance" />
+            <ExampleNav examplePath="/examples/distance" />
             <Profile />
         </main>
         <Footer />

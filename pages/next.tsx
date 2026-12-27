@@ -5,22 +5,13 @@ import Header from '../components/Header';
 import Profile from '../components/Profile';
 import Footer from '../components/Footer';
 import Data from '../data/data.json';
+import { examplePageTitle, getExampleByNumber } from '../data/examples';
 
 
 const headerTitle = Data.header.title;
 const pageTitle = '今後の展開例';
 const pageText = '応用ページのあとに検討する学習と、サイトの作業です。ここに書いた学習そのものは、まだこのサイトでは作っていません。';
 const headTitle = pageTitle + ' | ' + headerTitle;
-
-const exampleLinks: { [key: number]: string } = {
-    1: '/examples/orbit',
-    2: '/examples/circle',
-    3: '/examples/move',
-    4: '/examples/look',
-    5: '/examples/wave',
-    6: '/examples/distance',
-    7: '/examples/sphere',
-};
 
 type ContinuationItem = {
     title: string;
@@ -230,7 +221,7 @@ function Next() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -247,12 +238,16 @@ function Next() {
                             <dd className="related">
                                 関連する応用:
                                 {' '}
-                                {item.examples.map((exampleNumber, index) => (
+                                {item.examples.map((exampleNumber, index) => {
+                                    const example = getExampleByNumber(exampleNumber);
+
+                                    return (
                                     <span key={ exampleNumber }>
                                         { index > 0 ? '、' : null }
-                                        <Link href={ exampleLinks[exampleNumber] }>応用 { exampleNumber }</Link>
+                                        <Link href={ example.href }>{ examplePageTitle(example) }</Link>
                                     </span>
-                                ))}
+                                    );
+                                })}
                             </dd>
                         </div>
                     ))}
@@ -270,12 +265,16 @@ function Next() {
                                 <dd className="related">
                                     関連する応用:
                                     {' '}
-                                    {item.examples.map((exampleNumber, index) => (
+                                    {item.examples.map((exampleNumber, index) => {
+                                        const example = getExampleByNumber(exampleNumber);
+
+                                        return (
                                         <span key={ exampleNumber }>
                                             { index > 0 ? '、' : null }
-                                            <Link href={ exampleLinks[exampleNumber] }>応用 { exampleNumber }</Link>
+                                            <Link href={ example.href }>{ examplePageTitle(example) }</Link>
                                         </span>
-                                    ))}
+                                        );
+                                    })}
                                 </dd>
                             ) : null}
                         </div>

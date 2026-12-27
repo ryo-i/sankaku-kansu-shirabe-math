@@ -1,19 +1,10 @@
 import Link from 'next/link';
 import Concepts from '../data/concepts.json';
+import { examplePageTitle, getExample } from '../data/examples';
 
 
 type ConceptExamplesProps = {
     aboutId: string;
-};
-
-const exampleTitles: { [path: string]: string } = {
-    '/examples/orbit': '時間で回す単位円',
-    '/examples/circle': '半径と円周上の配置',
-    '/examples/move': '斜めに進む',
-    '/examples/look': 'マウスの方を向く',
-    '/examples/wave': '波',
-    '/examples/distance': '距離と当たり判定',
-    '/examples/sphere': '球面の1点',
 };
 
 
@@ -28,12 +19,16 @@ function ConceptExamples({ aboutId }: ConceptExamplesProps) {
         <p>
             この知識を使う応用:
             {' '}
-            {concept.examples.map((examplePath, index) => (
+            {concept.examples.map((examplePath, index) => {
+                const example = getExample(examplePath);
+
+                return (
                 <span key={ examplePath }>
                     { index > 0 ? '、' : null }
-                    <Link href={ examplePath }>{ exampleTitles[examplePath] }</Link>
+                    <Link href={ examplePath }>{ examplePageTitle(example) }</Link>
                 </span>
-            ))}
+                );
+            })}
         </p>
     );
 }

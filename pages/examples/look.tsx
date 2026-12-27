@@ -5,16 +5,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/look';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = 'マウスの方を向く';
+const example = getExample('/examples/look');
+const pageTitle = examplePageTitle(example);
 const pageText = '座標から角度を求め、対象の方を向きます。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -80,7 +83,7 @@ function Look() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -125,6 +128,7 @@ function Look() {
                 generativeArt="図形が触った位置を向く"
             />
             <ConceptRefs examplePath="/examples/look" />
+            <ExampleNav examplePath="/examples/look" />
             <Profile />
         </main>
         <Footer />

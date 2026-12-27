@@ -6,16 +6,19 @@ import styled from 'styled-components';
 import { P5WrapperProps } from '@p5-wrapper/react';
 import Header from '../../components/Header';
 import ConceptRefs from '../../components/ConceptRefs';
+import ExampleNav from '../../components/ExampleNav';
 import LibraryNotes from '../../components/LibraryNotes';
 import WorkExamples from '../../components/WorkExamples';
 import Profile from '../../components/Profile';
 import Footer from '../../components/Footer';
 import Data from '../../data/data.json';
+import { examplePageTitle, getExample } from '../../data/examples';
 import sketch from '../../modules/sketch/circlePlace';
 
 
 const headerTitle = Data.header.title;
-const pageTitle = '半径と円周上の配置';
+const example = getExample('/examples/circle');
+const pageTitle = examplePageTitle(example);
 const pageText = '半径を変え、円周上に点を等間隔で置きます。';
 const headTitle = pageTitle + ' | ' + headerTitle;
 
@@ -98,7 +101,7 @@ function Circle() {
         <Header />
         <main>
             <Breadcrumb>
-                <Link href="/examples">Examples</Link>
+                <Link href="/examples">応用事例</Link>
                 {' > '}
                 { pageTitle }
             </Breadcrumb>
@@ -169,6 +172,7 @@ function Circle() {
                 generativeArt="放射状、多角形、格子の頂点を置く"
             />
             <ConceptRefs examplePath="/examples/circle" />
+            <ExampleNav examplePath="/examples/circle" />
             <Profile />
         </main>
         <Footer />
