@@ -82,6 +82,7 @@ function About() {
                         <li><Link href="/examples">応用ページ</Link>で、進む、向く、当たる、回るなどの使い道を確認できる</li>
                         <li>応用ページから、元の三角比の節や Home のタブへ戻れる</li>
                         <li>応用ページの開閉欄で、同じ式を Three.js と PixiJS のどこへ渡すかを見られる</li>
+                        <li>応用のあとに検討する学習は、<Link href="/next">今後の展開例</Link> で読める</li>
                     </ul>
                 </section>
                 <section>

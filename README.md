@@ -19,6 +19,7 @@ JS の Math オブジェクトを用いて、三角関数の値や単位円の�
   - `/examples/distance` 距離と当たり判定
   - `/examples/sphere` 球面の1点
 - About `/about` : 使い方と、各知識を使う応用ページへのリンク。
+- 今後の展開例 `/next` : 応用のあとに検討する学習と、サイトの作業。Examples と About から進めます。
 
 各応用ページには、p5.js の短いコード、作品での使用例、Three.js と PixiJS の開閉欄、元の三角比への参照があります。参照からは About の節と Home へ戻れます。
 

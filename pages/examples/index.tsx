@@ -86,6 +86,10 @@ function Examples() {
                 </ul>
                 <p>このサイトの応用では、いまの単位円と同じく sin を上向きに描きます。式の値は数学どおりにし、画面に置くときだけ Y を合わせます。p5.js と PixiJS では Y を反転し、Three.js では反転しません。</p>
             </section>
+            <section>
+                <h2>今後の展開例</h2>
+                <p>応用のあとに検討する学習と、サイトの作業は <Link href="/next">今後の展開例</Link> にまとめています。</p>
+            </section>
             <Profile />
         </main>
         <Footer />
